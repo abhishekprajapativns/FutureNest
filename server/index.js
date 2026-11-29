@@ -28,6 +28,10 @@ app.use("/api/careers", careerRoutes);
 const authRoutes = require("./routes/authRoutes");
 app.use("/api/auth", authRoutes);
 
+// Use the result routes (save and get quiz results)
+const resultRoutes = require("./routes/resultRoutes");
+app.use("/api/results", resultRoutes);
+
 // A test route: when someone opens "/", send this message
 app.get("/", (req, res) => {
   res.send("FutureNest API is running");
