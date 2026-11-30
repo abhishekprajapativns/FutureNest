@@ -20,6 +20,14 @@ function Result({ answers, classId }) {
   // will hold a message if something goes wrong
   const [error, setError] = useState("");
 
+  // For the "Save my result" button
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState("");
+
+  // The login token (null if nobody is logged in)
+  const token = localStorage.getItem("token");
+
   //Run once when the page opens: ask the server for careers
 
   useEffect(() => {
@@ -54,6 +62,34 @@ function Result({ answers, classId }) {
     (career) => career.tag === topTag && career.classes.includes(classId),
   );
 
+  // Send this result to the server, together with the login token
+  async function saveResult() {
+    setSaving(true);
+    setSaveError("");
+
+    try {
+      const res = await fetch(`${API_URL}/api/results`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ classId, topTag, counts }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setSaveError(data.message);
+      } else {
+        setSaved(true);
+      }
+    } catch (err) {
+      setSaveError("Could not reach the server. Please try again later.");
+    }
+
+    setSaving(false);
+  }
+
   return (
     <main className="max-w-2xl mx-auto p-6 text-center">
       <h1 className="font-heading text-3xl font-bold text-slate-900">
@@ -75,6 +111,32 @@ function Result({ answers, classId }) {
             <span className="font-bold">{counts[tag]}</span>
           </div>
         ))}
+      </div>
+
+      {/* Save the result (only for logged in students) */}
+      <div className="mt-6">
+        {token ? (
+          saved ? (
+            <p className="font-bold text-teal-700">Result saved!</p>
+          ) : (
+            <button
+              onClick={saveResult}
+              disabled={saving}
+              className="rounded-xl bg-teal-700 px-6 py-3 font-bold text-white hover:bg-teal-800 disabled:bg-gray-400"
+            >
+              {saving ? "Saving..." : "Save my result"}
+            </button>
+          )
+        ) : (
+          <p className="text-sm text-gray-600">
+            <Link to="/login" className="font-bold text-teal-700">
+              Log in
+            </Link>{" "}
+            to save your result.
+          </p>
+        )}
+
+        {saveError && <p className="mt-2 text-sm text-red-600">{saveError}</p>}
       </div>
 
       {/* Show the matching careers */}
