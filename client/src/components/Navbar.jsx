@@ -29,6 +29,10 @@ function Navbar() {
 
         {user ? (
           <>
+            <Link to="/dashboard" className="text-teal-700">
+              Dashboard
+            </Link>
+
             <span className="text-slate-700">Hi, {user.name}</span>
             <button
               onClick={handleLogout}
