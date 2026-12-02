@@ -79,6 +79,7 @@ router.post("/login", async (req, res) => {
       user: { id: user._id, name: user.name, email: user.email },
     });
   } catch (error) {
+    console.log("Login error:", error.message);
     res.status(500).json({ message: "Something went wrong on the server" });
   }
 });
