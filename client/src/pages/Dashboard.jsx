@@ -23,6 +23,7 @@ function Dashboard() {
   const user = savedUser ? JSON.parse(savedUser) : null;
 
   const [results, setResults] = useState([]);
+  const [careers, setCareers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -53,6 +54,15 @@ function Dashboard() {
       });
   }, [token]);
 
+  //Ask the server for all careers (we pick the matching ones below)
+
+  useEffect(() => {
+    fetch(`${API_URL}/api/careers`)
+      .then((res) => res.json())
+      .then((data) => setCareers(data))
+      .catch(() => {});
+  }, []);
+
   // Not logged in: ask the student to log in
   if (!token) {
     return (
@@ -74,90 +84,166 @@ function Dashboard() {
   // The newest result is first, because the server sorts them
   const latest = results[0];
 
+  // Careers that match the latest result (same interest and same class)
+  const matched = latest
+    ? careers.filter(
+        (c) => c.tag === latest.topTag && c.classes.includes(latest.classId),
+      )
+    : [];
+  const topCareer = matched[0];
+
   return (
-    <main className="mx-auto max-w-4xl px-6 py-10">
-      {/* Top row: welcome and quiz button */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="font-heading text-3xl font-bold text-slate-900">
-            Welcome back{user ? `, ${user.name}` : ""}
-          </h1>
-          <p className="mt-1 text-gray-600">
-            Here is your career journey so far.
-          </p>
-        </div>
+    <main className="mx-auto max-w-6xl px-6 py-8 md:grid md:grid-cols-[200px_1fr] md:gap-8">
+      {/* Left side: menu */}
+      <nav className="mb-6 flex flex-wrap gap-2 md:mb-0 md:flex-col md:flex-nowrap">
+        <Link
+          to="/dashboard"
+          className="rounded-xl bg-teal-100 px-4 py-3 font-bold text-teal-800"
+        >
+          Dashboard
+        </Link>
         <Link
           to="/"
-          className="rounded-xl bg-orange-700 px-6 py-3 font-bold text-white"
+          className="rounded-xl px-4 py-3 text-gray-700 hover:bg-orange-100"
         >
-          Take the quiz
+          Career Test
         </Link>
-      </div>
+        <span className="rounded-xl px-4 py-3 text-gray-400">
+          My Roadmap (soon)
+        </span>
+        <span className="rounded-xl px-4 py-3 text-gray-400">
+          AI Adviser (soon)
+        </span>
+        <span className="rounded-xl px-4 py-3 text-gray-400">
+          Settings (soon)
+        </span>
+      </nav>
 
-      {loading && <p className="mt-8 text-gray-500">Loading...</p>}
-
-      {error && <p className="mt-8 text-red-600">{error}</p>}
-
-      {!loading && !error && (
-        <>
-          {/* Three small cards */}
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-orange-100 bg-white p-5">
-              <p className="text-sm text-gray-500">Saved results</p>
-              <p className="font-heading mt-1 text-3xl font-bold">
-                {results.length}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-orange-100 bg-white p-5">
-              <p className="text-sm text-gray-500">Strongest interest</p>
-              <p className="font-heading mt-1 text-xl font-bold text-teal-700">
-                {latest ? interestNames[latest.topTag] : "Not yet"}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-orange-100 bg-white p-5">
-              <p className="text-sm text-gray-500">Your stage</p>
-              <p className="font-heading mt-1 text-xl font-bold">
-                {latest ? classNames[latest.classId] : "Not yet"}
-              </p>
-            </div>
-          </div>
-
-          {/* List of all saved results */}
-          <h2 className="font-heading mt-10 mb-4 text-2xl font-bold text-slate-900">
-            Your saved results
-          </h2>
-
-          {results.length === 0 && (
-            <p className="text-gray-500">
-              You have not saved any result yet. Take the quiz and press "Save
-              my result".
+      {/* Right side: the page */}
+      <div>
+        {/* Top row: welcome and quiz button */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="font-heading text-3xl font-bold text-slate-900">
+              Welcome back{user ? `, ${user.name}` : ""}
+            </h1>
+            <p className="mt-1 text-gray-600">
+              Here is your career journey so far.
             </p>
-          )}
+          </div>
+          <Link
+            to="/"
+            className="rounded-xl bg-orange-700 px-6 py-3 font-bold text-white"
+          >
+            Take the quiz
+          </Link>
+        </div>
 
-          <div className="grid gap-3">
-            {results.map((r) => (
-              <div
-                key={r._id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-orange-100 bg-white p-5"
-              >
-                <div>
-                  <p className="font-bold text-teal-700">
-                    {interestNames[r.topTag]}
-                  </p>
-                  <p className="text-sm text-gray-600">
-                    {classNames[r.classId]}
-                  </p>
-                </div>
-                <p className="text-sm text-gray-500">
-                  {new Date(r.createdAt).toLocaleDateString()}
+        {loading && <p className="mt-8 text-gray-500">Loading...</p>}
+
+        {error && <p className="mt-8 text-red-600">{error}</p>}
+
+        {!loading && !error && (
+          <>
+            {/* Three small cards */}
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <div className="rounded-3xl border border-orange-100 bg-white p-5">
+                <p className="text-sm text-gray-500">Saved results</p>
+                <p className="font-heading mt-1 text-4xl font-bold">
+                  {results.length}
                 </p>
               </div>
-            ))}
-          </div>
-        </>
-      )}
+
+              <div className="rounded-3xl border border-orange-100 bg-white p-5">
+                <p className="text-sm text-gray-500">Strongest interest</p>
+                <p className="font-heading mt-2 text-xl font-bold">
+                  {latest ? interestNames[latest.topTag] : "Not yet"}
+                </p>
+              </div>
+
+              <div className="rounded-3xl border border-orange-100 bg-white p-5">
+                <p className="text-sm text-gray-500">Your stage</p>
+                <p className="font-heading mt-2 text-xl font-bold">
+                  {latest ? classNames[latest.classId] : "Not yet"}
+                </p>
+              </div>
+            </div>
+
+            {/* Roadmap */}
+            <div className="mt-6 rounded-3xl border border-orange-100 bg-white p-6">
+              <h2 className="font-heading text-xl font-bold text-slate-900">
+                Your Personalized Roadmap
+              </h2>
+
+              <div className="mt-4 grid gap-3 md:grid-cols-4">
+                <div className="rounded-2xl bg-teal-100 p-4">
+                  <p className="font-bold">Interest</p>
+                  <p>{latest ? interestNames[latest.topTag] : "Coming next"}</p>
+                </div>
+
+                <div className="rounded-2xl bg-teal-100 p-4">
+                  <p className="font-bold">Stage</p>
+                  <p>{latest ? classNames[latest.classId] : "Coming next"}</p>
+                </div>
+
+                <div className="rounded-2xl bg-orange-100 p-4">
+                  <p className="font-bold">Exam</p>
+                  <p>
+                    {topCareer && topCareer.exams
+                      ? topCareer.exams
+                      : "Coming next"}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-gray-100 p-4">
+                  <p className="font-bold">College</p>
+                  <p>Coming next</p>
+                </div>
+              </div>
+
+              <div
+                className={`mt-3 rounded-2xl p-4 ${
+                  topCareer ? "bg-teal-100" : "bg-gray-100"
+                }`}
+              >
+                <p className="font-bold">Career</p>
+                <p>{topCareer ? topCareer.name : "Coming next"}</p>
+              </div>
+            </div>
+
+            {/* Recommended careers */}
+            {matched.length > 0 && (
+              <>
+                <h2 className="font-heading mt-10 mb-4 text-2xl font-bold text-slate-900">
+                  Recommended careers
+                </h2>
+
+                <div className="grid gap-4 md:grid-cols-3">
+                  {matched.slice(0, 3).map((career) => (
+                    <Link
+                      to={`/career/${career.id}`}
+                      key={career._id}
+                      className="rounded-3xl border border-orange-100 bg-white p-5 hover:border-teal-700"
+                    >
+                      <p className="font-bold text-slate-900">{career.name}</p>
+                      <p className="mt-2 text-sm text-gray-600">
+                        {career.description}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {results.length === 0 && (
+              <p className="mt-8 text-gray-500">
+                You have not saved any result yet. Take the quiz and press "Save
+                my result".
+              </p>
+            )}
+          </>
+        )}
+      </div>
     </main>
   );
 }
