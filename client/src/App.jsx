@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import Careers from "./pages/Careers";
 
 function App() {
   return (
@@ -25,6 +26,8 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         <Route path="/dashboard" element={<Dashboard />} />
+
+        <Route path="/careers" element={<Careers />} />
       </Routes>
 
       <Footer />
