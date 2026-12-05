@@ -27,6 +27,10 @@ function Navbar() {
           Home
         </Link>
 
+        <Link to="/careers" className="text-teal-700">
+          Careers
+        </Link>
+
         {user ? (
           <>
             <Link to="/dashboard" className="text-teal-700">
