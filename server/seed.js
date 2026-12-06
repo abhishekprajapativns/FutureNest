@@ -213,6 +213,157 @@ const careers = [
   },
 ];
 
+// Extra info for the other careers. The number is the career id.
+const extraInfo = {
+  2: {
+    eligibility:
+      "Any stream after 12th. Maths or Statistics helps. A degree in IT, Maths, Statistics or Commerce is common.",
+    exams:
+      "No single exam. College entrance exams for the degree. Skills in Excel, SQL and Python matter a lot.",
+    salary: "Varies by company, city and skill. Check current job portals.",
+  },
+  3: {
+    eligibility:
+      "12th with Maths or Computer helps. B.Tech, BCA or B.Sc in IT or Computer Science.",
+    exams:
+      "JEE Main for B.Tech, or college entrance exams. Certifications like CEH or CompTIA Security+ help.",
+    salary: "Varies by company and skill. Check current job portals.",
+  },
+  4: {
+    eligibility:
+      "Any stream after 12th. A design degree helps, but a strong portfolio matters more.",
+    exams: "UCEED or NID DAT for design colleges, or college entrance tests.",
+    salary: "Varies by company and portfolio. Check current job portals.",
+  },
+  5: {
+    eligibility:
+      "Any stream after 12th. A diploma or degree in design or fine arts is common.",
+    exams: "NID DAT, UCEED or college entrance tests for design courses.",
+    salary: "Varies by company and skill. Freelance income differs a lot.",
+  },
+  6: {
+    eligibility:
+      "No fixed qualification. Skills in writing, video or audio matter.",
+    exams: "No exam needed. Your work and your audience count.",
+    salary:
+      "No fixed salary. Income depends on audience, brands and platforms.",
+  },
+  8: {
+    eligibility:
+      "Graduation in your subject and B.Ed for school teaching. Rules differ by level and state.",
+    exams:
+      "CTET or state TET, and teacher recruitment exams. UGC NET for college lectureship.",
+    salary:
+      "Government schools follow official pay scales. Private schools vary.",
+  },
+  9: {
+    eligibility:
+      "12th pass, then a degree in Psychology and a master's. Clinical work needs recognised training (RCI).",
+    exams:
+      "Entrance exams depend on the university. Many central universities use CUET.",
+    salary: "Varies by workplace and experience. Check current job portals.",
+  },
+  11: {
+    eligibility:
+      "No fixed qualification. Business knowledge and experience help. BBA or MBA is optional.",
+    exams:
+      "No exam needed to start. For an MBA: CAT, XAT, MAT and similar exams.",
+    salary: "No fixed salary. Income depends on the business.",
+  },
+  12: {
+    eligibility: "Graduation, BBA or BCom, and often an MBA in marketing.",
+    exams: "CUET or college tests for BBA. CAT, XAT or MAT for MBA.",
+    salary: "Varies by company and experience. Check current job portals.",
+  },
+  13: {
+    eligibility:
+      "Any stream after 12th. Programming skill matters more than the degree.",
+    exams:
+      "No exam needed for jobs. JEE Main for B.Tech, or college tests for BCA.",
+    salary: "Varies by company and skill. Fresher pay grows with experience.",
+  },
+  14: {
+    eligibility: "10th pass for most ITI trades. Age limits differ by state.",
+    exams:
+      "Admission is usually through state ITI counselling. Then the AITT exam gives the certificate.",
+    salary: "Varies by employer and skill. Government and private jobs differ.",
+  },
+  15: {
+    eligibility:
+      "12th with Physics, Chemistry and Maths for B.Tech. A diploma is possible after 10th.",
+    exams:
+      "JEE Main, JEE Advanced for IITs, state engineering exams, and polytechnic entrance for diploma.",
+    salary: "Varies by company and field. Check current job portals.",
+  },
+  16: {
+    eligibility:
+      "12th with Maths. B.Tech or BCA in Computer Science or a related field, then a master's helps.",
+    exams: "JEE Main or college entrance tests. GATE for M.Tech.",
+    salary: "Varies by company and skill. Check current job portals.",
+  },
+  17: {
+    eligibility: "Any stream after 12th. Drawing and animation skills matter.",
+    exams:
+      "Entrance tests of design and animation colleges. Some use NID DAT or UCEED.",
+    salary: "Varies by studio and skill. Freelance income differs a lot.",
+  },
+  18: {
+    eligibility: "12th pass in any stream for degree courses.",
+    exams: "NIFT entrance exam, NID DAT and other college tests.",
+    salary: "Varies by brand and experience. Check current job portals.",
+  },
+  19: {
+    eligibility:
+      "12th, then a degree in journalism or mass communication. Any graduation also works.",
+    exams:
+      "CUET and college tests for journalism courses. IIMC has its own entrance exam.",
+    salary: "Varies by media house and experience. Check current job portals.",
+  },
+  20: {
+    eligibility: "12th with Science (Biology) for B.Sc Nursing.",
+    exams:
+      "Admission rules differ by state and college. Check the official nursing council and state websites.",
+    salary:
+      "Government and private hospitals differ. Check current pay scales.",
+  },
+  21: {
+    eligibility:
+      "12th, then BSW or a related degree. MSW is done after graduation.",
+    exams: "Entrance depends on the university. Some use CUET.",
+    salary: "Varies by NGO or organisation. Check current job portals.",
+  },
+  22: {
+    eligibility:
+      "Graduation in any subject. Age limits and attempts are set by UPSC.",
+    exams: "UPSC Civil Services Exam: Prelims, Mains and Interview.",
+    salary:
+      "Government pay follows official pay scales. Check UPSC and government websites.",
+  },
+  23: {
+    eligibility:
+      "Graduation in any subject. Age limits are given in each exam notification.",
+    exams: "IBPS PO and Clerk, SBI PO and Clerk, and other bank exams.",
+    salary:
+      "Public sector banks follow official pay scales. Private banks vary.",
+  },
+  24: {
+    eligibility: "12th pass, Commerce preferred. B.Com is common.",
+    exams:
+      "CUET or college tests for B.Com. Tally and GST skills help. CA is a higher path.",
+    salary: "Varies by company and experience. Check current job portals.",
+  },
+};
+
+// Add the extra info to each career that has it
+careers.forEach((career) => {
+  const info = extraInfo[career.id];
+  if (info) {
+    career.eligibility = info.eligibility;
+    career.exams = info.exams;
+    career.salary = info.salary;
+  }
+});
+
 // This function saves the careers in the database
 async function seed() {
   // 1. Connect to the database
