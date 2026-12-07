@@ -1,18 +1,5 @@
 import { Link } from "react-router-dom";
-
-// The career fields shown as cards
-const fields = [
-  "Engineering",
-  "Medical",
-  "Commerce",
-  "Arts & Humanities",
-  "Law",
-  "Design",
-  "Defence",
-  "Government Jobs",
-  "Computer & IT",
-  "And Many More",
-];
+import fields from "../data/fields";
 
 function Fields() {
   return (
@@ -28,11 +15,16 @@ function Fields() {
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
         {fields.map((field) => (
           <Link
-            to="/careers"
-            key={field}
+            key={field.name}
+            // "And Many More" shows all careers, the others show one field
+            to={
+              field.all
+                ? "/careers"
+                : `/careers?field=${encodeURIComponent(field.name)}`
+            }
             className="rounded-xl border border-orange-100 bg-white px-4 py-5 text-center font-medium text-slate-800 hover:border-teal-700"
           >
-            {field}
+            {field.name}
           </Link>
         ))}
       </div>
