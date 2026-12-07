@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { API_URL } from "../config";
+import fields from "../data/fields";
 
 // Friendly names for each tag
 const interestNames = {
@@ -26,6 +27,11 @@ function Careers() {
   // Which filter is selected right now
   const [filter, setFilter] = useState("all");
 
+  // The field from the link, like /careers?field=Medical
+  const [searchParams] = useSearchParams();
+  const fieldName = searchParams.get("field");
+  const selectedField = fields.find((f) => f.name === fieldName);
+
   // Run once when the page opens: ask the server for all careers
   useEffect(() => {
     fetch(`${API_URL}/api/careers`)
@@ -41,19 +47,30 @@ function Careers() {
   }, []);
 
   // Keep only the careers that match the selected filter
-  const shown =
-    filter === "all"
-      ? careers
-      : careers.filter((career) => career.classes.includes(filter));
+  const shown = careers.filter((career) => {
+    const classOk = filter === "all" || career.classes.includes(filter);
+    const fieldOk = !selectedField || selectedField.ids.includes(career.id);
+    return classOk && fieldOk;
+  });
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-10">
       <h1 className="font-heading text-3xl font-bold text-slate-900">
-        Explore careers
+        {selectedField ? selectedField.name : "Explore careers"}
       </h1>
       <p className="mt-2 text-gray-600">
         Pick your stage to see careers that fit you.
       </p>
+
+      {/* Show a link back to all careers when a field is chosen */}
+      {selectedField && (
+        <Link
+          to="/careers"
+          className="mt-2 inline-block text-sm font-bold text-teal-700"
+        >
+          Show all careers
+        </Link>
+      )}
 
       {/* Filter buttons */}
       <div className="mt-6 flex flex-wrap gap-3">
@@ -75,6 +92,15 @@ function Careers() {
       {loading && <p className="mt-8 text-gray-500">Loading careers...</p>}
 
       {error && <p className="mt-8 text-red-600">{error}</p>}
+
+      {/* Messages when nothing matches */}
+      {!loading && !error && shown.length === 0 && (
+        <p className="mt-8 text-gray-500">
+          {selectedField && selectedField.ids.length === 0
+            ? "Careers for this field are coming soon."
+            : "No careers found for this choice."}
+        </p>
+      )}
 
       {/* One card for each career */}
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
