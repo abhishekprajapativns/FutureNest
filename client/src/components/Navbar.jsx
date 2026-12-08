@@ -13,16 +13,15 @@ function Navbar() {
   }
 
   return (
-    <nav className="flex items-center justify-between border-b border-orange-100 px-6 py-4 md:px-12">
+    <nav className="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 px-4 py-3 md:px-12 md:py-4">
       {/* Logo: click to go home */}
 
       <Link to="/" className="font-heading text-2xl font-bold text-teal-700">
         FutureNest
       </Link>
 
-      {/* Links */}
-
-      <div className="flex items-center gap-6 text-sm font-medium">
+      {/* Links (they wrap to a second line on small phones) */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium md:gap-6">
         <Link to="/" className="text-teal-700">
           Home
         </Link>
@@ -37,7 +36,10 @@ function Navbar() {
               Dashboard
             </Link>
 
-            <span className="text-slate-700">Hi, {user.name}</span>
+            {/* The name is hidden on small phones to save space */}
+            <span className="hidden text-slate-700 sm:inline">
+              Hi, {user.name}
+            </span>
             <button
               onClick={handleLogout}
               className="rounded-xl bg-teal-700 px-4 py-2 text-white hover:bg-teal-800"
