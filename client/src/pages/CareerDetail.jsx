@@ -10,6 +10,13 @@ function CareerDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // For the "Save this career" button
+  const [isSaved, setIsSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  // The login token (null if nobody is logged in)
+  const token = localStorage.getItem("token");
+
   // Run when the page opens: ask the server for this one career
   useEffect(() => {
     fetch(`${API_URL}/api/careers/${careerId}`)
@@ -28,6 +35,51 @@ function CareerDetail() {
       });
   }, [careerId]);
 
+  // If logged in, check whether this career is already saved
+  useEffect(() => {
+    if (!token) return;
+
+    fetch(`${API_URL}/api/saved`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then((ids) => {
+        if (Array.isArray(ids)) {
+          setIsSaved(ids.includes(Number(careerId)));
+        }
+      })
+      .catch(() => {});
+  }, [careerId, token]);
+
+  // Save the career, or remove it if it is already saved
+  async function toggleSave() {
+    setSaving(true);
+
+    try {
+      if (isSaved) {
+        await fetch(`${API_URL}/api/saved/${careerId}`, {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setIsSaved(false);
+      } else {
+        await fetch(`${API_URL}/api/saved`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ careerId: Number(careerId) }),
+        });
+        setIsSaved(true);
+      }
+    } catch (err) {
+      // If something fails, the button simply stays as it was
+    }
+
+    setSaving(false);
+  }
+
   if (loading) {
     return <p className="p-6 text-center text-gray-500">Loading...</p>;
   }
@@ -42,6 +94,28 @@ function CareerDetail() {
         {career.name}
       </h1>
       <p className="mt-3 text-lg text-gray-700">{career.description}</p>
+
+      {/* Save button (only for logged in students) */}
+      <div className="mt-4">
+        {token ? (
+          <button
+            onClick={toggleSave}
+            disabled={saving}
+            className={`rounded-xl border-2 border-teal-700 px-5 py-2 font-bold disabled:opacity-50 ${
+              isSaved ? "bg-teal-700 text-white" : "bg-white text-teal-700"
+            }`}
+          >
+            {isSaved ? "Saved (click to remove)" : "Save this career"}
+          </button>
+        ) : (
+          <p className="text-sm text-gray-600">
+            <Link to="/login" className="font-bold text-teal-700">
+              Log in
+            </Link>{" "}
+            to save this career.
+          </p>
+        )}
+      </div>
 
       {/* How to start card */}
       <div className="mt-8 rounded-2xl border border-orange-100 bg-white p-6">
