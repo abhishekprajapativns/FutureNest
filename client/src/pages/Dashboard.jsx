@@ -24,6 +24,7 @@ function Dashboard() {
 
   const [results, setResults] = useState([]);
   const [careers, setCareers] = useState([]);
+  const [savedIds, setSavedIds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -35,9 +36,9 @@ function Dashboard() {
       return;
     }
 
-    fetch(`${API_URL}/api/results/me`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
+    const headers = { Authorization: `Bearer ${token}` };
+
+    fetch(`${API_URL}/api/results/me`, { headers })
       .then((res) => res.json())
       .then((data) => {
         if (data.message) {
@@ -52,6 +53,15 @@ function Dashboard() {
         setError("Could not load your results. Please try again later.");
         setLoading(false);
       });
+
+    fetch(`${API_URL}/api/saved`, { headers })
+      .then((res) => res.json())
+      .then((ids) => {
+        if (Array.isArray(ids)) {
+          setSavedIds(ids);
+        }
+      })
+      .catch(() => {});
   }, [token]);
 
   //Ask the server for all careers (we pick the matching ones below)
@@ -91,6 +101,9 @@ function Dashboard() {
       )
     : [];
   const topCareer = matched[0];
+
+  // The careers the student has saved
+  const savedCareers = careers.filter((c) => savedIds.includes(c.id));
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-8 md:grid md:grid-cols-[200px_1fr] md:gap-8">
@@ -155,9 +168,9 @@ function Dashboard() {
               </div>
 
               <div className="rounded-3xl border border-orange-100 bg-white p-5">
-                <p className="text-sm text-gray-500">Strongest interest</p>
-                <p className="font-heading mt-2 text-xl font-bold">
-                  {latest ? interestNames[latest.topTag] : "Not yet"}
+                <p className="text-sm text-gray-500">Saved careers</p>
+                <p className="font-heading mt-1 text-4xl font-bold">
+                  {savedCareers.length}
                 </p>
               </div>
 
@@ -210,6 +223,33 @@ function Dashboard() {
                 <p>{topCareer ? topCareer.name : "Coming next"}</p>
               </div>
             </div>
+
+            {/* Saved careers */}
+            <h2 className="font-heading mt-10 mb-4 text-2xl font-bold text-slate-900">
+              Saved careers
+            </h2>
+
+            {savedCareers.length === 0 ? (
+              <p className="text-gray-500">
+                You have not saved any career yet. Open a career and press "Save
+                this career".
+              </p>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-3">
+                {savedCareers.map((career) => (
+                  <Link
+                    to={`/career/${career.id}`}
+                    key={career._id}
+                    className="rounded-3xl border border-orange-100 bg-white p-5 hover:border-teal-700"
+                  >
+                    <p className="font-bold text-slate-900">{career.name}</p>
+                    <p className="mt-2 text-sm text-gray-600">
+                      {career.description}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            )}
 
             {/* Recommended careers */}
             {matched.length > 0 && (
