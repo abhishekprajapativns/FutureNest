@@ -211,6 +211,61 @@ const careers = [
     description: "Keeps records of money, bills and taxes for businesses.",
     path: "Take Commerce, do B.Com, and learn Tally and GST.",
   },
+
+  {
+    id: 25,
+    name: "Lawyer",
+    tag: "people",
+    classes: ["12", "graduation"],
+    description: "Gives legal advice and represents people in courts.",
+    path: "After 12th, do a 5-year integrated law course (BA LLB). After graduation, do a 3-year LLB. Then enrol with the Bar Council.",
+    eligibility:
+      "12th pass in any stream for 5-year law courses. Any graduation for the 3-year LLB.",
+    exams:
+      "CLAT for many National Law Universities. AILET, LSAT India and other university tests also exist.",
+    salary: "Varies a lot by court, firm and experience.",
+  },
+  {
+    id: 26,
+    name: "Judge (Judicial Services)",
+    tag: "people",
+    classes: ["graduation"],
+    description: "Hears cases and gives decisions in courts.",
+    path: "Complete a law degree, then prepare for the state Judicial Services exam.",
+    eligibility:
+      "A law degree (LLB). Age limits and other rules are set by each state.",
+    exams:
+      "State Judicial Services (PCS-J) exams. Check your state High Court or Public Service Commission website.",
+    salary: "Government pay follows official pay scales of the state.",
+  },
+  {
+    id: 27,
+    name: "Armed Forces Officer",
+    tag: "people",
+    classes: ["12", "graduation"],
+    description:
+      "Leads soldiers and protects the country in the Army, Navy or Air Force.",
+    path: "After 12th, prepare for NDA. After graduation, prepare for CDS. Then go through selection and training.",
+    eligibility:
+      "12th pass for NDA (Physics and Maths needed for some wings). Graduation for CDS. Age and fitness rules apply.",
+    exams:
+      "NDA and CDS (conducted by UPSC), followed by SSB interview and medical tests.",
+    salary: "Government pay follows official defence pay scales.",
+  },
+  {
+    id: 28,
+    name: "Agniveer (Armed Forces)",
+    tag: "people",
+    classes: ["10", "12"],
+    description:
+      "Serves in the armed forces as a soldier under the Agnipath scheme.",
+    path: "Apply after 10th or 12th through the official recruitment notification, then clear the tests and training.",
+    eligibility:
+      "10th or 12th pass depending on the post. Age and fitness rules apply.",
+    exams:
+      "Written test, physical test and medical test. Check the official armed forces recruitment website.",
+    salary: "Government pay follows the official scheme rules.",
+  },
 ];
 
 // Extra info for the other careers. The number is the career id.
