@@ -51,6 +51,57 @@ const questions = [
       { text: "Earning well and growing fast", tag: "business" },
     ],
   },
+
+  {
+    id: 6,
+    text: "Which of these would you enjoy doing for a whole day?",
+    options: [
+      { text: "Designing a poster, a video or a story", tag: "creative" },
+      { text: "Fixing a bug or building something that works", tag: "tech" },
+      { text: "Planning a budget or a small business", tag: "business" },
+      { text: "Teaching or helping someone learn", tag: "people" },
+    ],
+  },
+  {
+    id: 7,
+    text: "When a friend has a problem, what do you usually do?",
+    options: [
+      { text: "Listen and support them", tag: "people" },
+      { text: "Find a clever, practical solution", tag: "tech" },
+      { text: "Make a clear plan with steps for them", tag: "business" },
+      { text: "Come up with a creative way to cheer them up", tag: "creative" },
+    ],
+  },
+  {
+    id: 8,
+    text: "Which of these would you like to read or watch about?",
+    options: [
+      { text: "Markets, startups and money", tag: "business" },
+      { text: "Art, design, films and music", tag: "creative" },
+      { text: "Health, society and how people think", tag: "people" },
+      { text: "New gadgets, apps and AI", tag: "tech" },
+    ],
+  },
+  {
+    id: 9,
+    text: "In a group project, which role do you take?",
+    options: [
+      { text: "The one who solves the hard technical part", tag: "tech" },
+      { text: "The one who plans tasks and deadlines", tag: "business" },
+      { text: "The one who comes up with ideas and design", tag: "creative" },
+      { text: "The one who keeps the team together", tag: "people" },
+    ],
+  },
+  {
+    id: 10,
+    text: "What would make you proudest?",
+    options: [
+      { text: "Creating something people love to look at", tag: "creative" },
+      { text: "Helping someone through a hard time", tag: "people" },
+      { text: "Growing something valuable, like a business", tag: "business" },
+      { text: "Building something that works really well", tag: "tech" },
+    ],
+  },
 ];
 
 // export lets other files use this list
