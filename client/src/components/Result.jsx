@@ -44,22 +44,28 @@ function Result({ answers, classId }) {
       });
   }, []);
 
+  // Count how many answers each interest got
   const counts = { tech: 0, creative: 0, people: 0, business: 0 };
 
   answers.forEach((tag) => {
     counts[tag] = counts[tag] + 1;
   });
 
-  let topTag = "tech";
-  for (const tag in counts) {
-    if (counts[tag] > counts[topTag]) {
-      topTag = tag;
-    }
-  }
+  // Find the highest score, then every interest that has that score
+  // (if two interests are equal, both are kept)
+  const highest = Math.max(...Object.values(counts));
+  const topTags = Object.keys(counts).filter((tag) => counts[tag] === highest);
+
+  // The first top interest is the one we save
+  const topTag = topTags[0];
+
+  // The names of the top interests, joined like "Technology and Helping People"
+  const topNames = topTags.map((tag) => interestNames[tag]).join(" and ");
 
   // Keep only the careers that match the top interest
   const matchedCareers = careers.filter(
-    (career) => career.tag === topTag && career.classes.includes(classId),
+    (career) =>
+      topTags.includes(career.tag) && career.classes.includes(classId),
   );
 
   // Send this result to the server, together with the login token
@@ -95,9 +101,13 @@ function Result({ answers, classId }) {
       <h1 className="font-heading text-3xl font-bold text-slate-900">
         Quiz finished!
       </h1>
-      <p className="mt-3 text-gray-600">Your strongest interest is</p>
+      <p className="mt-3 text-gray-600">
+        {topTags.length > 1
+          ? "Your strongest interests are"
+          : "Your strongest interest is"}
+      </p>
       <p className="font-heading mt-1 text-3xl font-bold text-teal-700">
-        {interestNames[topTag]}
+        {topNames}
       </p>
 
       {/* Show the score of every interest */}
