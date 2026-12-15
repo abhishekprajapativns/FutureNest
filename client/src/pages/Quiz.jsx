@@ -21,6 +21,12 @@ function Quiz() {
     setCurrent(current + 1);
   }
 
+  // Go back one question and forget the last answer
+  function handleBack() {
+    setAnswers(answers.slice(0, -1));
+    setCurrent(current - 1);
+  }
+
   // If all questions are done, show the result
   if (current >= questions.length) {
     return <Result answers={answers} classId={classId} />;
@@ -59,12 +65,22 @@ function Quiz() {
           <button
             key={option.text}
             onClick={() => handleAnswer(option.tag)}
-            className="rounded-xl border border-orange-100 bg-white p-4 text-left hover:border-teal-700 hover:text-teal-700c"
+            className="rounded-xl border border-orange-100 bg-white p-4 text-left hover:border-teal-700 hover:text-teal-700"
           >
             {option.text}
           </button>
         ))}
       </div>
+
+      {/* Back button (not shown on the first question) */}
+      {current > 0 && (
+        <button
+          onClick={handleBack}
+          className="mt-6 text-sm font-bold text-teal-700"
+        >
+          ← Back to previous question
+        </button>
+      )}
     </main>
   );
 }
