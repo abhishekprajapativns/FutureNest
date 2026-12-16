@@ -121,15 +121,13 @@ function Dashboard() {
         >
           Career Test
         </Link>
-        <span className="rounded-xl px-4 py-3 text-gray-400">
-          My Roadmap (soon)
-        </span>
-        <span className="rounded-xl px-4 py-3 text-gray-400">
-          AI Adviser (soon)
-        </span>
-        <span className="rounded-xl px-4 py-3 text-gray-400">
-          Settings (soon)
-        </span>
+
+        <Link
+          to="/careers"
+          className="rounded-xl px-4 py-3 text-gray-700 hover:bg-orange-100"
+        >
+          Explore Careers
+        </Link>
       </nav>
 
       {/* Right side: the page */}
