@@ -1,4 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+
+// The look of a Navbar link: bold and underlined when it is the current page
+function linkStyle({ isActive }) {
+  return isActive
+    ? "font-bold text-teal-800 underline underline-offset-4"
+    : "text-teal-700";
+}
 
 function Navbar() {
   // Read the saved user from the browser (null if nobody is logged in)
@@ -22,19 +29,20 @@ function Navbar() {
 
       {/* Links (they wrap to a second line on small phones) */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium md:gap-6">
-        <Link to="/" className="text-teal-700">
+        {/* "end" makes Home active only on the home page itself */}
+        <NavLink to="/" end className={linkStyle}>
           Home
-        </Link>
+        </NavLink>
 
-        <Link to="/careers" className="text-teal-700">
+        <NavLink to="/careers" className={linkStyle}>
           Careers
-        </Link>
+        </NavLink>
 
         {user ? (
           <>
-            <Link to="/dashboard" className="text-teal-700">
+            <NavLink to="/dashboard" className={linkStyle}>
               Dashboard
-            </Link>
+            </NavLink>
 
             {/* The name is hidden on small phones to save space */}
             <span className="hidden text-slate-700 sm:inline">
@@ -49,9 +57,9 @@ function Navbar() {
           </>
         ) : (
           <>
-            <Link to="/login" className="text-teal-700">
+            <NavLink to="/login" className={linkStyle}>
               Log in
-            </Link>
+            </NavLink>
 
             <Link
               to="/signup"
