@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const auth = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -81,6 +82,43 @@ router.post("/login", async (req, res) => {
     });
   } catch (error) {
     console.log("Login error:", error.message);
+    res.status(500).json({ message: "Something went wrong on the server" });
+  }
+});
+
+// Change the name of the logged in user. "auth" checks the login token.
+router.put("/profile", auth, async (req, res) => {
+  try {
+    const name = (req.body.name || "").trim();
+
+    // 1. Check the name
+    if (!name) {
+      return res.status(400).json({ message: "Please type your name" });
+    }
+    if (name.length > 50) {
+      return res
+        .status(400)
+        .json({ message: "Name can be at most 50 letters" });
+    }
+
+    // 2. Save the new name. { new: true } gives us the updated user back.
+    const user = await User.findByIdAndUpdate(
+      req.userId,
+      { name },
+      { new: true },
+    );
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // 3. Send back the updated user (never the password)
+    res.json({
+      message: "Name updated",
+      user: { id: user._id, name: user.name, email: user.email },
+    });
+  } catch (error) {
+    console.log("Update profile error:", error.message);
     res.status(500).json({ message: "Something went wrong on the server" });
   }
 });
