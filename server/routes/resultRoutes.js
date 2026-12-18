@@ -42,4 +42,15 @@ router.get("/me", auth, async (req, res) => {
   }
 });
 
+// Delete all results of the logged in user
+router.delete("/me", auth, async (req, res) => {
+  try {
+    await Result.deleteMany({ user: req.userId });
+    res.json({ message: "All results deleted" });
+  } catch (error) {
+    console.log("Delete results error:", error.message);
+    res.status(500).json({ message: "Something went wrong on the server" });
+  }
+});
+
 module.exports = router;
