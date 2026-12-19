@@ -128,6 +128,13 @@ function Dashboard() {
         >
           Explore Careers
         </Link>
+
+        <Link
+          to="/settings"
+          className="rounded-xl px-4 py-3 text-gray-700 hover:bg-orange-100"
+        >
+          Settings
+        </Link>
       </nav>
 
       {/* Right side: the page */}
