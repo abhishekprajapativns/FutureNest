@@ -8,6 +8,7 @@ import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Careers from "./pages/Careers";
+import Settings from "./pages/Settings";
 
 function App() {
   return (
@@ -28,6 +29,8 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
 
         <Route path="/careers" element={<Careers />} />
+
+        <Route path="/settings" element={<Settings />} />
       </Routes>
 
       <Footer />
