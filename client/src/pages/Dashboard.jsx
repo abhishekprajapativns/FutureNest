@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { API_URL } from "../config";
+import { API_URL, checkLogin } from "../config";
 
 // Friendly names, shown to the student
 const interestNames = {
@@ -39,8 +39,15 @@ function Dashboard() {
     const headers = { Authorization: `Bearer ${token}` };
 
     fetch(`${API_URL}/api/results/me`, { headers })
-      .then((res) => res.json())
+      .then((res) => {
+        // If the login expired, this sends the student to the login page
+
+        if (!checkLogin(res)) return null;
+        return res.json();
+      })
       .then((data) => {
+        if (!data) return;
+
         if (data.message) {
           // The server sent an error message (for example: login expired)
           setError(data.message);
