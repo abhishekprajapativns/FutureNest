@@ -11,6 +11,9 @@ function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // true when the student was sent here because the login expired
+  const expired = new URLSearchParams(window.location.search).get("expired");
+
   async function handleSubmit(e) {
     // Stop the page from reloading
     e.preventDefault();
@@ -104,6 +107,12 @@ function Login() {
                 className="w-full rounded-xl border border-orange-200 bg-white px-4 py-2"
               />
             </div>
+
+            {expired && (
+              <p className="text-sm text-orange-700">
+                Your login expired. Please log in again.
+              </p>
+            )}
 
             {/* Error message from the server */}
             {error && <p className="text-sm text-red-600">{error}</p>}
