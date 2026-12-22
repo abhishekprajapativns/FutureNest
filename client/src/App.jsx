@@ -9,6 +9,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Careers from "./pages/Careers";
 import Settings from "./pages/Settings";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -31,6 +32,9 @@ function App() {
         <Route path="/careers" element={<Careers />} />
 
         <Route path="/settings" element={<Settings />} />
+
+        {/* Any other address shows the 404 page. Keep this last. */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
