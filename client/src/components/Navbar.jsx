@@ -3,8 +3,8 @@ import { Link, NavLink } from "react-router-dom";
 // The look of a Navbar link: bold and underlined when it is the current page
 function linkStyle({ isActive }) {
   return isActive
-    ? "font-bold text-teal-800 underline underline-offset-4"
-    : "text-teal-700";
+    ? "font-bold text-slate-900 underline underline-offset-4"
+    : "text-slate-600 hover:text-blue-600";
 }
 
 function Navbar() {
@@ -20,10 +20,10 @@ function Navbar() {
   }
 
   return (
-    <nav className="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 px-4 py-3 md:px-12 md:py-4">
+    <nav className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 md:px-12 md:py-4">
       {/* Logo: click to go home */}
 
-      <Link to="/" className="font-heading text-2xl font-bold text-teal-700">
+      <Link to="/" className="font-heading text-2xl font-bold text-slate-900">
         FutureNest
       </Link>
 
@@ -50,7 +50,7 @@ function Navbar() {
             </span>
             <button
               onClick={handleLogout}
-              className="rounded-xl bg-teal-700 px-4 py-2 text-white hover:bg-teal-800"
+              className="rounded-xl bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
             >
               Log out
             </button>
@@ -63,7 +63,7 @@ function Navbar() {
 
             <Link
               to="/signup"
-              className="rounded-xl bg-teal-700 px-4 py-2 text-white hover:bg-teal-800"
+              className="rounded-xl bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
             >
               Sign up
             </Link>
