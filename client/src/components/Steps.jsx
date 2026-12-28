@@ -19,7 +19,7 @@ const steps = [
 
 function Steps() {
   return (
-    <section className="bg-teal-700 py-14">
+    <section className="bg-sky-950 py-14">
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <h2 className="font-heading text-center text-3xl font-bold text-white md:text-4xl">
           Your career guidance in 3 simple steps
@@ -28,8 +28,8 @@ function Steps() {
         {/* One white card for each step */}
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {steps.map((step) => (
-            <div key={step.number} className="rounded-2xl bg-white p-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-100 font-bold text-teal-800">
+            <div key={step.number} className="rounded-2xl bg-amber-50 p-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-200 font-bold text-slate-900">
                 {step.number}
               </span>
               <h3 className="mt-4 text-lg font-bold text-slate-900">
