@@ -50,13 +50,13 @@ function Login() {
 
   return (
     <main className="grid min-h-[70vh] md:grid-cols-2">
-      {/* Left side: green panel (hidden on small phones) */}
-      <div className="hidden bg-gradient-to-b from-teal-700 to-teal-800 p-12 text-white md:flex md:flex-col md:justify-center">
+      {/* Left side: blue panel (hidden on small phones) */}
+      <div className="hidden rounded-3xl bg-linear-to-r from-blue-600 to-teal-500 px-12 text-center text-white md:flex md:flex-col md:justify-center">
         <p className="font-heading text-3xl font-bold">FutureNest</p>
         <h1 className="font-heading mt-8 text-5xl font-bold leading-tight">
           Welcome back
         </h1>
-        <p className="mt-6 text-lg text-teal-50">
+        <p className="mt-6 text-lg text-blue-50">
           Log in to continue your career journey and see your saved results.
         </p>
       </div>
@@ -69,7 +69,7 @@ function Login() {
           </h2>
           <p className="mt-3 text-gray-600">
             New here?{" "}
-            <Link to="/signup" className="font-bold text-teal-700">
+            <Link to="/signup" className="font-bold text-blue-700">
               Create an account
             </Link>
           </p>
@@ -86,7 +86,7 @@ function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-orange-200 bg-white px-4 py-2"
+                className="w-full rounded-xl border border-blue-200 bg-white px-4 py-2"
               />
             </div>
 
@@ -104,12 +104,12 @@ function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Your password"
-                className="w-full rounded-xl border border-orange-200 bg-white px-4 py-2"
+                className="w-full rounded-xl border border-blue-200 bg-white px-4 py-2"
               />
             </div>
 
             {expired && (
-              <p className="text-sm text-orange-700">
+              <p className="text-sm text-amber-700">
                 Your login expired. Please log in again.
               </p>
             )}
@@ -120,7 +120,7 @@ function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-xl bg-teal-700 py-2 font-bold text-white hover:bg-teal-800 disabled:bg-gray-400"
+              className="rounded-xl bg-blue-600 py-2 font-bold text-white hover:bg-blue-800 disabled:bg-gray-400"
             >
               {loading ? "Logging in..." : "Log in"}
             </button>
