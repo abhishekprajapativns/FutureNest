@@ -66,7 +66,7 @@ function Careers() {
       {selectedField && (
         <Link
           to="/careers"
-          className="mt-2 inline-block text-sm font-bold text-teal-700"
+          className="mt-2 inline-block text-sm font-bold text-blue-700"
         >
           Show all careers
         </Link>
@@ -78,10 +78,10 @@ function Careers() {
           <button
             key={f.id}
             onClick={() => setFilter(f.id)}
-            className={`rounded-xl border-2 border-teal-700 px-4 py-2 font-medium ${
+            className={`rounded-xl border-2 px-4 py-2 font-medium ${
               filter === f.id
-                ? "bg-teal-700 text-white"
-                : "bg-white text-teal-700"
+                ? "border-blue-600 bg-blue-600 text-white"
+                : "border-blue-200 bg-white text-blue-700"
             }`}
           >
             {f.label}
@@ -108,9 +108,9 @@ function Careers() {
           <Link
             to={`/career/${career.id}`}
             key={career._id}
-            className="rounded-2xl border border-orange-100 bg-white p-5 hover:border-teal-700"
+            className="rounded-2xl border border-blue-200 bg-white p-5 hover:border-blue-600"
           >
-            <span className="rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-teal-800">
+            <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-800">
               {interestNames[career.tag]}
             </span>
             <h2 className="mt-3 text-lg font-bold text-slate-900">
