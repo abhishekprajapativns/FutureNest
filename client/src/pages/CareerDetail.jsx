@@ -154,7 +154,7 @@ function CareerDetail() {
       )}
       <Link
         to="/"
-        className="mt-8 inline-block rounded-xl bg-teal-900 px-6 py-3 font-bold text-white"
+        className="mt-8 inline-block rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700"
       >
         Back to home
       </Link>
