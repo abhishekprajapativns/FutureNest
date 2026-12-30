@@ -47,9 +47,9 @@ function Quiz() {
       </p>
 
       {/* Progress bar */}
-      <div className="mt-2 h-2 rounded-full bg-orange-100">
+      <div className="mt-2 h-2 rounded-full bg-blue-100">
         <div
-          className="h-2 rounded-full bg-teal-700"
+          className="h-2 rounded-full bg-linear-to-r from-blue-600 to-teal-500"
           style={{ width: `${percent}%` }}
         ></div>
       </div>
@@ -65,7 +65,7 @@ function Quiz() {
           <button
             key={option.text}
             onClick={() => handleAnswer(option.tag)}
-            className="rounded-xl border border-orange-100 bg-white p-4 text-left hover:border-teal-700 hover:text-teal-700"
+            className="rounded-xl border border-blue-200 bg-white p-4 text-left hover:border-blue-600 hover:text-blue-700"
           >
             {option.text}
           </button>
@@ -76,7 +76,7 @@ function Quiz() {
       {current > 0 && (
         <button
           onClick={handleBack}
-          className="mt-6 text-sm font-bold text-teal-700"
+          className="mt-6 text-sm font-bold text-blue-700"
         >
           ← Back to previous question
         </button>
