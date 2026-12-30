@@ -106,7 +106,7 @@ function Result({ answers, classId }) {
           ? "Your strongest interests are"
           : "Your strongest interest is"}
       </p>
-      <p className="font-heading mt-1 text-3xl font-bold text-teal-700">
+      <p className="font-heading mt-1 text-3xl font-bold text-blue-600">
         {topNames}
       </p>
 
@@ -115,7 +115,7 @@ function Result({ answers, classId }) {
         {Object.keys(counts).map((tag) => (
           <div
             key={tag}
-            className="flex justify-between rounded-xl border border-orange-100 bg-white p-3"
+            className="flex justify-between rounded-xl border border-blue-200 bg-white p-3"
           >
             <span>{interestNames[tag]}</span>
             <span className="font-bold">{counts[tag]}</span>
@@ -127,19 +127,19 @@ function Result({ answers, classId }) {
       <div className="mt-6">
         {token ? (
           saved ? (
-            <p className="font-bold text-teal-700">Result saved!</p>
+            <p className="font-bold text-blue-700">Result saved!</p>
           ) : (
             <button
               onClick={saveResult}
               disabled={saving}
-              className="rounded-xl bg-teal-700 px-6 py-3 font-bold text-white hover:bg-teal-800 disabled:bg-gray-400"
+              className="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700 disabled:bg-gray-400"
             >
               {saving ? "Saving..." : "Save my result"}
             </button>
           )
         ) : (
           <p className="text-sm text-gray-600">
-            <Link to="/login" className="font-bold text-teal-700">
+            <Link to="/login" className="font-bold text-blue-700">
               Log in
             </Link>{" "}
             to save your result.
@@ -167,9 +167,9 @@ function Result({ answers, classId }) {
           <Link
             to={`/career/${career.id}`}
             key={career._id}
-            className="rounded-2xl border border-orange-100 bg-white p-5 hover:border-teal-700"
+            className="rounded-2xl border border-blue-200 bg-white p-5 hover:border-blue-600"
           >
-            <h3 className="text-lg font-bold text-teal-700">{career.name}</h3>
+            <h3 className="text-lg font-bold text-slate-900">{career.name}</h3>
             <p className="mt-1 text-gray-700">{career.description}</p>
             <p className="mt-3 text-sm text-gray-500">
               <span className="font-medium">How to start: </span>
@@ -182,7 +182,7 @@ function Result({ answers, classId }) {
       {/* Go back and take the quiz again */}
       <Link
         to="/"
-        className="mt-8 inline-block rounded-xl bg-orange-700 px-6 py-3 font-bold text-white"
+        className="mt-8 inline-block rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700"
       >
         Take the quiz again
       </Link>
