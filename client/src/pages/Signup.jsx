@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_URL } from "../config";
+import { Lock, Mail, User } from "lucide-react";
+
+// Same look for all three input boxes (pl-11 leaves space for the icon)
+const inputStyle =
+  "w-full rounded-xl border border-blue-200 bg-white py-2 pl-11 pr-4";
+const iconStyle =
+  "absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400";
 
 function Signup() {
   // What the student types in each box
@@ -45,60 +52,69 @@ function Signup() {
 
   return (
     <main className="grid min-h-[70vh] md:grid-cols-2">
-      {/* Left side: green panel (hidden on small phones) */}
+      {/* Left side: blue panel (hidden on small phones) */}
 
-      <div className="hidden bg-gradient-to-b from-teal-700 to-teal-800 p-12 text-white md:flex md:flex-col md:justify-center">
-        <p className="font-heading text-2xl font-bold">FutureNest</p>
-        <h1 className="font-heading mt-8 text-3xl font-bold leading-tight">
+      <div className="hidden rounded-3xl bg-linear-to-r from-blue-600 to-teal-500 px-12 text-center text-white md:flex md:flex-col md:justify-center">
+        <p className="font-heading text-3xl font-bold">FutureNest</p>
+        <h1 className="font-heading mt-8 text-4xl font-bold leading-tight">
           Your career roadmap, saved in one place
         </h1>
-        <p className="mt-6 text-base text-teal-50">
+        <p className="mt-6 text-lg text-teal-50">
           Create a free account to take the career test and save your results.
         </p>
       </div>
 
       {/* Right side: the form */}
-      <div className="flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-sm">
+      <div className="flex items-center justify-center px-6 py-6">
+        <div className="w-full max-w-md">
           <h2 className="font-heading text-4xl font-bold text-slate-900">
             Create your account
           </h2>
           <p className="mt-3 text-gray-600">
             Already have an account?{" "}
-            <Link to="/login" className="font-bold text-teal-700">
+            <Link to="/login" className="font-bold text-blue-700">
               Log in
             </Link>
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
+          <form onSubmit={handleSubmit} className="mt-4 grid gap-3">
             <div>
               <label htmlFor="name" className="mb-1 block text-sm font-medium">
                 Full name
               </label>
-              <input
-                id="name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
-                className="w-full rounded-xl border border-orange-200 bg-white px-4 py-2"
-              />
+
+              <div className="relative">
+                <User className={iconStyle} />
+
+                <input
+                  id="name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className={inputStyle}
+                />
+              </div>
             </div>
 
             <div>
               <label htmlFor="email" className="mb-1 block text-sm font-medium">
                 Email
               </label>
-              <input
-                id="email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-xl border border-orange-200 bg-white px-4 py-2"
-              />
+
+              <div className="relative">
+                <Mail className={iconStyle} />
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className={inputStyle}
+                />
+              </div>
             </div>
 
             <div>
@@ -108,16 +124,19 @@ function Signup() {
               >
                 Password
               </label>
-              <input
-                id="password"
-                type="password"
-                required
-                minLength={8}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 8 characters"
-                className="w-full rounded-xl border border-orange-200 bg-white px-4 py-2"
-              />
+              <div className="relative">
+                <Lock className={iconStyle} />
+                <input
+                  id="password"
+                  type="password"
+                  required
+                  minLength={8}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 8 characters"
+                  className={inputStyle}
+                />
+              </div>
             </div>
 
             {/* Error message from the server */}
@@ -126,19 +145,20 @@ function Signup() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-xl bg-teal-700 py-2 font-bold text-white hover:bg-teal-800 disabled:bg-gray-400"
+              className="rounded-xl bg-blue-600 py-2 font-bold text-white hover:bg-blue-700 disabled:bg-gray-400"
             >
               {loading ? "Creating account..." : "Sign up"}
             </button>
 
             {/* Google login will be added later */}
-            <button
-              type="button"
-              disabled
-              className="rounded-xl border border-orange-200 bg-white py-2 font-bold text-gray-400"
-            >
-              Continue with Google (coming soon)
-            </button>
+            <div className="text-center">
+              <img
+                src="/google.svg"
+                alt="Sign in with Google"
+                className="mx-auto h-10 w-auto"
+              />
+              <p className="mt-1 text-xs text-gray-500">Coming soon</p>
+            </div>
           </form>
         </div>
       </div>
