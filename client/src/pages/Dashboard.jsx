@@ -1,6 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { API_URL, checkLogin } from "../config";
+import {
+  CircleCheck,
+  Compass,
+  LayoutGrid,
+  Settings,
+  TrendingUp,
+} from "lucide-react";
 
 // Friendly names, shown to the student
 const interestNames = {
@@ -90,7 +97,7 @@ function Dashboard() {
         <p className="mt-3 text-gray-600">Log in to see your saved results.</p>
         <Link
           to="/login"
-          className="mt-6 inline-block rounded-xl bg-teal-700 px-6 py-3 font-bold text-white hover:bg-teal-800"
+          className="mt-6 inline-block rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700"
         >
           Log in
         </Link>
@@ -115,31 +122,35 @@ function Dashboard() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-8 md:grid md:grid-cols-[200px_1fr] md:gap-8">
       {/* Left side: menu */}
-      <nav className="mb-6 flex flex-wrap gap-2 md:mb-0 md:flex-col md:flex-nowrap">
+      <nav className="mb-6 flex flex-wrap gap-2 md:mb-0 md:flex-col md:flex-nowrap md:self-start">
         <Link
           to="/dashboard"
-          className="rounded-xl bg-teal-100 px-4 py-3 font-bold text-teal-800"
+          className="flex items-center gap-3 rounded-xl bg-blue-100 px-4 py-3 font-bold text-blue-700"
         >
+          <LayoutGrid size={18} />
           Dashboard
         </Link>
         <Link
           to="/"
-          className="rounded-xl px-4 py-3 text-gray-700 hover:bg-orange-100"
+          className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-700 hover:bg-blue-50"
         >
+          <TrendingUp size={18} />
           Career Test
         </Link>
 
         <Link
           to="/careers"
-          className="rounded-xl px-4 py-3 text-gray-700 hover:bg-orange-100"
+          className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-700 hover:bg-blue-50"
         >
+          <Compass size={18} />
           Explore Careers
         </Link>
 
         <Link
           to="/settings"
-          className="rounded-xl px-4 py-3 text-gray-700 hover:bg-orange-100"
+          className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-700 hover:bg-blue-50"
         >
+          <Settings size={18} />
           Settings
         </Link>
       </nav>
@@ -158,8 +169,9 @@ function Dashboard() {
           </div>
           <Link
             to="/"
-            className="rounded-xl bg-orange-700 px-6 py-3 font-bold text-white"
+            className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white"
           >
+            <CircleCheck size={18} />
             Take the quiz
           </Link>
         </div>
@@ -172,21 +184,21 @@ function Dashboard() {
           <>
             {/* Three small cards */}
             <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <div className="rounded-3xl border border-orange-100 bg-white p-5">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="text-sm text-gray-500">Saved results</p>
                 <p className="font-heading mt-1 text-4xl font-bold">
                   {results.length}
                 </p>
               </div>
 
-              <div className="rounded-3xl border border-orange-100 bg-white p-5">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="text-sm text-gray-500">Saved careers</p>
                 <p className="font-heading mt-1 text-4xl font-bold">
                   {savedCareers.length}
                 </p>
               </div>
 
-              <div className="rounded-3xl border border-orange-100 bg-white p-5">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="text-sm text-gray-500">Your stage</p>
                 <p className="font-heading mt-2 text-xl font-bold">
                   {latest ? classNames[latest.classId] : "Not yet"}
@@ -195,23 +207,23 @@ function Dashboard() {
             </div>
 
             {/* Roadmap */}
-            <div className="mt-6 rounded-3xl border border-orange-100 bg-white p-6">
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
               <h2 className="font-heading text-xl font-bold text-slate-900">
                 Your Personalized Roadmap
               </h2>
 
               <div className="mt-4 grid gap-3 md:grid-cols-4">
-                <div className="rounded-2xl bg-teal-100 p-4">
+                <div className="rounded-2xl bg-teal-50 p-4">
                   <p className="font-bold">Interest</p>
                   <p>{latest ? interestNames[latest.topTag] : "Coming next"}</p>
                 </div>
 
-                <div className="rounded-2xl bg-teal-100 p-4">
+                <div className="rounded-2xl bg-teal-50 p-4">
                   <p className="font-bold">Stage</p>
                   <p>{latest ? classNames[latest.classId] : "Coming next"}</p>
                 </div>
 
-                <div className="rounded-2xl bg-orange-100 p-4">
+                <div className="rounded-2xl bg-blue-50 p-4">
                   <p className="font-bold">Exam</p>
                   <p>
                     {topCareer && topCareer.exams
@@ -220,7 +232,7 @@ function Dashboard() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-gray-100 p-4">
+                <div className="rounded-2xl bg-slate-100 p-4">
                   <p className="font-bold">College</p>
                   <p>Coming next</p>
                 </div>
@@ -228,7 +240,7 @@ function Dashboard() {
 
               <div
                 className={`mt-3 rounded-2xl p-4 ${
-                  topCareer ? "bg-teal-100" : "bg-gray-100"
+                  topCareer ? "bg-teal-50" : "bg-slate-100"
                 }`}
               >
                 <p className="font-bold">Career</p>
@@ -252,7 +264,7 @@ function Dashboard() {
                   <Link
                     to={`/career/${career.id}`}
                     key={career._id}
-                    className="rounded-3xl border border-orange-100 bg-white p-5 hover:border-teal-700"
+                    className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-blue-600"
                   >
                     <p className="font-bold text-slate-900">{career.name}</p>
                     <p className="mt-2 text-sm text-gray-600">
@@ -275,7 +287,7 @@ function Dashboard() {
                     <Link
                       to={`/career/${career.id}`}
                       key={career._id}
-                      className="rounded-3xl border border-orange-100 bg-white p-5 hover:border-teal-700"
+                      className="rounded-2xl border border-slate-200 bg-white p-5 hover:border-blue-600"
                     >
                       <p className="font-bold text-slate-900">{career.name}</p>
                       <p className="mt-2 text-sm text-gray-600">
