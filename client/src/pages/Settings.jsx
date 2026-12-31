@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { API_URL } from "../config";
+import { Lock, Mail, User } from "lucide-react";
 
 function Settings() {
   // The login token and user saved in the browser
@@ -29,7 +30,7 @@ function Settings() {
         <p className="mt-3 text-gray-600">Log in to open your settings.</p>
         <Link
           to="/login"
-          className="mt-6 inline-block rounded-xl bg-teal-700 px-6 py-3 font-bold text-white hover:bg-teal-800"
+          className="mt-6 inline-block rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700"
         >
           Log in
         </Link>
@@ -103,7 +104,7 @@ function Settings() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10">
+    <main className="mx-auto max-w-xl px-6 py-10">
       <h1 className="font-heading text-3xl font-bold text-slate-900">
         Settings
       </h1>
@@ -112,7 +113,7 @@ function Settings() {
       {/* Change the name */}
       <form
         onSubmit={saveName}
-        className="mt-8 rounded-3xl border border-orange-100 bg-white p-6"
+        className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
       >
         <h2 className="font-heading text-xl font-bold text-slate-900">
           Your details
@@ -121,38 +122,47 @@ function Settings() {
         <label htmlFor="name" className="mt-4 mb-1 block text-sm font-medium">
           Full name
         </label>
-        <input
-          id="name"
-          type="text"
-          required
-          maxLength={50}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-xl border border-orange-200 bg-white px-4 py-2"
-        />
+        <div className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-2 focus-within:border-blue-600">
+          <User size={18} className="text-gray-400" />
+          <input
+            id="name"
+            type="text"
+            required
+            maxLength={50}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full outline-none"
+          />
+        </div>
 
-        <p className="mt-4 text-sm text-gray-500">Email</p>
-        <p className="font-medium">{user.email}</p>
+        {/* Email cannot be changed, so it has a lock */}
+        <p className="mt-4 mb-1 text-sm font-medium">Email</p>
+        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2">
+          <Mail size={18} className="text-gray-400" />
+          <span className="flex-1">{user.email}</span>
+          <Lock size={18} className="text-gray-400" />
+        </div>
 
         {nameError && <p className="mt-3 text-sm text-red-600">{nameError}</p>}
 
         <button
           type="submit"
           disabled={savingName}
-          className="mt-5 rounded-xl bg-teal-700 px-6 py-2 font-bold text-white hover:bg-teal-800 disabled:bg-gray-400"
+          className="mt-4 rounded-xl bg-blue-600 px-6 py-2 font-bold text-white hover:bg-blue-700 disabled:bg-gray-400"
         >
           {savingName ? "Saving..." : "Save name"}
         </button>
       </form>
 
       {/* Delete the saved results */}
-      <div className="mt-6 rounded-3xl border border-orange-100 bg-white p-6">
+      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="font-heading text-xl font-bold text-slate-900">
           Saved quiz results
         </h2>
         <p className="mt-2 text-gray-600">
           Delete every quiz result you have saved. Your saved careers will stay.
         </p>
+        <p className="text-sm text-gray-400">This action cannot be undone.</p>
 
         {deleteMessage && (
           <p className="mt-3 text-sm font-bold text-teal-700">
@@ -166,7 +176,7 @@ function Settings() {
         <button
           onClick={deleteResults}
           disabled={deleting}
-          className="mt-5 rounded-xl border-2 border-red-600 px-6 py-2 font-bold text-red-600 hover:bg-red-50 disabled:opacity-50"
+          className="mt-4 cursor-pointer rounded-xl border border-red-600 px-6 py-2 font-bold text-red-600 transition-colors hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {deleting ? "Deleting..." : "Delete all my results"}
         </button>
