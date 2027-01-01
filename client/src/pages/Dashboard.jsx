@@ -169,7 +169,7 @@ function Dashboard() {
           </div>
           <Link
             to="/"
-            className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white"
+            className="flex items-center gap-2 rounded-xl bg-blue-700 px-6 py-3 font-bold text-white hover:bg-blue-800"
           >
             <CircleCheck size={18} />
             Take the quiz
@@ -207,24 +207,24 @@ function Dashboard() {
             </div>
 
             {/* Roadmap */}
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <h2 className="font-heading text-xl font-bold text-slate-900">
                 Your Personalized Roadmap
               </h2>
 
               <div className="mt-4 grid gap-3 md:grid-cols-4">
                 <div className="rounded-2xl bg-teal-50 p-4">
-                  <p className="font-bold">Interest</p>
+                  <p className="font-bold text-teal-800">Interest</p>
                   <p>{latest ? interestNames[latest.topTag] : "Coming next"}</p>
                 </div>
 
                 <div className="rounded-2xl bg-teal-50 p-4">
-                  <p className="font-bold">Stage</p>
+                  <p className="font-bold text-teal-800">Stage</p>
                   <p>{latest ? classNames[latest.classId] : "Coming next"}</p>
                 </div>
 
                 <div className="rounded-2xl bg-blue-50 p-4">
-                  <p className="font-bold">Exam</p>
+                  <p className="font-bold text-blue-800">Exam</p>
                   <p>
                     {topCareer && topCareer.exams
                       ? topCareer.exams
@@ -243,7 +243,7 @@ function Dashboard() {
                   topCareer ? "bg-teal-50" : "bg-slate-100"
                 }`}
               >
-                <p className="font-bold">Career</p>
+                <p className="font-bold text-teal-800">Career</p>
                 <p>{topCareer ? topCareer.name : "Coming next"}</p>
               </div>
             </div>
