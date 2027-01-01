@@ -78,9 +78,9 @@ function Careers() {
           <button
             key={f.id}
             onClick={() => setFilter(f.id)}
-            className={`rounded-xl border-2 px-4 py-2 font-medium ${
+            className={`rounded-xl border-2 px-5 py-2 font-medium ${
               filter === f.id
-                ? "border-blue-600 bg-blue-600 text-white"
+                ? "border-blue-400 bg-blue-100 text-blue-800"
                 : "border-blue-200 bg-white text-blue-700"
             }`}
           >
