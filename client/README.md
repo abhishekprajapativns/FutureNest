@@ -142,6 +142,7 @@ FutureNest/
 │   ├── seed.js
 │   └── index.js
 │
+├── screenshots/
 ├── .gitignore
 └── README.md
 ```
@@ -292,16 +293,16 @@ FutureNest requires the following environment variables for backend and frontend
 
 ### Backend Environment Variables
 
-| Variable | Description |
-|---|---|
-| `PORT` | Port on which the backend server runs |
-| `MONGO_URI` | MongoDB Atlas connection string |
+| Variable     | Description                                   |
+| ------------ | --------------------------------------------- |
+| `PORT`       | Port on which the backend server runs         |
+| `MONGO_URI`  | MongoDB Atlas connection string               |
 | `JWT_SECRET` | Secret key used to sign and verify JWT tokens |
 
 ### Frontend Environment Variables
 
-| Variable | Description |
-|---|---|
+| Variable       | Description          |
+| -------------- | -------------------- |
 | `VITE_API_URL` | Backend API base URL |
 
 ### Security Guidelines
@@ -326,34 +327,34 @@ http://localhost:5000
 
 ### 1. Career APIs
 
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| GET | `/api/careers` | Retrieve all available careers | No |
-| GET | `/api/careers/:id` | Retrieve details of a specific career | No |
+| Method | Endpoint           | Description                           | Authentication |
+| ------ | ------------------ | ------------------------------------- | -------------- |
+| GET    | `/api/careers`     | Retrieve all available careers        | No             |
+| GET    | `/api/careers/:id` | Retrieve details of a specific career | No             |
 
 ### 2. Authentication APIs
 
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| POST | `/api/auth/signup` | Register a new student | No |
-| POST | `/api/auth/login` | Authenticate a student and receive a JWT | No |
-| PUT | `/api/auth/profile` | Update the name of the logged-in student | Yes |
+| Method | Endpoint            | Description                              | Authentication |
+| ------ | ------------------- | ---------------------------------------- | -------------- |
+| POST   | `/api/auth/signup`  | Register a new student                   | No             |
+| POST   | `/api/auth/login`   | Authenticate a student and receive a JWT | No             |
+| PUT    | `/api/auth/profile` | Update the name of the logged-in student | Yes            |
 
 ### 3. Quiz Result APIs
 
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| POST | `/api/results` | Save quiz results | Yes |
-| GET | `/api/results/me` | Retrieve the logged-in student's results | Yes |
-| DELETE | `/api/results/me` | Delete all saved quiz results of the logged-in student | Yes |
+| Method | Endpoint          | Description                                            | Authentication |
+| ------ | ----------------- | ------------------------------------------------------ | -------------- |
+| POST   | `/api/results`    | Save quiz results                                      | Yes            |
+| GET    | `/api/results/me` | Retrieve the logged-in student's results               | Yes            |
+| DELETE | `/api/results/me` | Delete all saved quiz results of the logged-in student | Yes            |
 
 ### 4. Saved Career APIs
 
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| GET | `/api/saved` | Retrieve saved career IDs | Yes |
-| POST | `/api/saved` | Save a career | Yes |
-| DELETE | `/api/saved/:careerId` | Remove a saved career | Yes |
+| Method | Endpoint               | Description               | Authentication |
+| ------ | ---------------------- | ------------------------- | -------------- |
+| GET    | `/api/saved`           | Retrieve saved career IDs | Yes            |
+| POST   | `/api/saved`           | Save a career             | Yes            |
+| DELETE | `/api/saved/:careerId` | Remove a saved career     | Yes            |
 
 ### Authentication Header
 
@@ -369,16 +370,16 @@ Authorization: Bearer <token>
 
 ## 📄 Application Pages
 
-| Route | Description |
-|---|---|
-| `/` | Home Page |
-| `/quiz/:classId` | Interest-Based Career Quiz |
-| `/careers` | Explore all available careers |
-| `/career/:careerId` | Career Details |
-| `/signup` | Student Registration |
-| `/login` | Student Login |
-| `/dashboard` | Personalized Student Dashboard |
-| `/settings` | Student Settings |
+| Route               | Description                    |
+| ------------------- | ------------------------------ |
+| `/`                 | Home Page                      |
+| `/quiz/:classId`    | Interest-Based Career Quiz     |
+| `/careers`          | Explore all available careers  |
+| `/career/:careerId` | Career Details                 |
+| `/signup`           | Student Registration           |
+| `/login`            | Student Login                  |
+| `/dashboard`        | Personalized Student Dashboard |
+| `/settings`         | Student Settings               |
 
 ### Career Filtering
 
@@ -399,10 +400,10 @@ This example displays careers filtered by the Medical field.
 FutureNest is not deployed yet. Deployment is planned using the following platforms:
 
 | Component | Planned Platform |
-|---|---|
-| Frontend | Vercel |
-| Backend | Render |
-| Database | MongoDB Atlas |
+| --------- | ---------------- |
+| Frontend  | Vercel           |
+| Backend   | Render           |
+| Database  | MongoDB Atlas    |
 
 For production deployment:
 
